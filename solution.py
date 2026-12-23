@@ -19,7 +19,7 @@ class MaterialRequestParser:
     """
 
     def __init__(self, api_key: Optional[str] = None,
-                 model: str = "llama-3.3-70b-versatile"):
+                 model: str = "openai/gpt-oss-120b"):
         self.api_key = api_key or os.getenv("GROQ_API_KEY")
         if not self.api_key:
             raise ValueError("GROQ_API_KEY not set")
@@ -138,7 +138,8 @@ Inputs:
                 {"role": "user", "content": prompt}
             ],
             temperature=0.1,
-            max_tokens=800
+            reasoning_effort="low",
+            max_tokens=2048
         )
         return response.choices[0].message.content.strip()
 

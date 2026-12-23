@@ -70,7 +70,8 @@ Text:
                     }
                 ],
                 temperature=0.1,
-                max_tokens=300
+                reasoning_effort="low",
+                max_tokens=1024
             )
 
             content = response.choices[0].message.content.strip()
@@ -166,10 +167,8 @@ def main():
         st.header("⚙️ Configuration")
 
         models = {
-            "Llama 3.3 70B (Best)": "llama-3.3-70b-versatile",
-            "Llama 3.1 8B (Fast)": "llama-3.1-8b-instant",
-            "Mixtral 8x7B": "mixtral-8x7b-32768",
-            "Gemma 2 9B": "gemma2-9b-it"
+            "GPT-OSS 120B (Best)": "openai/gpt-oss-120b",
+            "GPT-OSS 20B (Fast)": "openai/gpt-oss-20b"
         }
 
         model_name = st.selectbox("Model", list(models.keys()))
